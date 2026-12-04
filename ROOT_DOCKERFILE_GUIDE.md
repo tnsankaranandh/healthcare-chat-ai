@@ -37,27 +37,27 @@ chmod +x docker-build.sh
 
 ```bash
 # Build the image
-docker build -t nao-medicals:latest .
+docker build -t healthcare-chat-ai:latest .
 
 # Run the container
 docker run -d \
-  --name nao-medicals \
+  --name healthcare-chat-ai \
   -p 5000:5000 \
   -e MONGODB_URI=mongodb://localhost:27017/healthcare-chat \
   -e JWT_SECRET=your-secret-key \
   -e GOOGLE_GENAI_API_KEY=your-api-key \
   -v $(pwd)/backend/uploads:/app/uploads \
-  nao-medicals:latest
+  healthcare-chat-ai:latest
 
 # View logs
-docker logs -f nao-medicals
+docker logs -f healthcare-chat-ai
 ```
 
 ### Option 3: Using Docker Desktop
 
 1. Open Docker Desktop
 2. Navigate to the root folder in terminal
-3. Run: `docker build -t nao-medicals:latest .`
+3. Run: `docker build -t healthcare-chat-ai:latest .`
 4. Click "Run" in Docker Desktop UI
 5. Configure environment variables and port mapping (5000:5000)
 
@@ -113,21 +113,21 @@ You can also override the docker-compose to use this single Dockerfile:
 docker-compose -f docker-compose.yml up
 
 # For production with single image
-docker build -t nao-medicals:latest .
-docker run -p 5000:5000 -e MONGODB_URI=... nao-medicals:latest
+docker build -t healthcare-chat-ai:latest .
+docker run -p 5000:5000 -e MONGODB_URI=... healthcare-chat-ai:latest
 ```
 
 ## Stopping and Removing the Container
 
 ```bash
 # Stop the container
-docker stop nao-medicals
+docker stop healthcare-chat-ai
 
 # Remove the container
-docker rm nao-medicals
+docker rm healthcare-chat-ai
 
 # Remove the image
-docker rmi nao-medicals:latest
+docker rmi healthcare-chat-ai:latest
 
 # Remove everything
 docker system prune -a
@@ -137,7 +137,7 @@ docker system prune -a
 
 ### Container exits immediately
 ```bash
-docker logs nao-medicals
+docker logs healthcare-chat-ai
 ```
 Check for missing environment variables or MongoDB connection errors.
 
@@ -153,15 +153,15 @@ Check for missing environment variables or MongoDB connection errors.
 
 ### File permission issues with uploads
 ```bash
-docker exec -it nao-medicals chmod -R 755 /app/uploads
+docker exec -it healthcare-chat-ai chmod -R 755 /app/uploads
 ```
 
 ## Performance Tips
 
 1. **Use named volumes** for persistent uploads:
    ```bash
-   docker volume create nao-medicals-uploads
-   docker run -v nao-medicals-uploads:/app/uploads ...
+   docker volume create healthcare-chat-ai-uploads
+   docker run -v healthcare-chat-ai-uploads:/app/uploads ...
    ```
 
 2. **Limit resources** to prevent memory issues:
@@ -182,7 +182,7 @@ You can customize the build with build arguments:
 docker build \
   --build-arg NODE_ENV=production \
   --build-arg NPM_INSTALL_ARGS="--production" \
-  -t nao-medicals:latest .
+  -t healthcare-chat-ai:latest .
 ```
 
 ## Next Steps

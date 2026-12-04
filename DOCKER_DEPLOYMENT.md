@@ -1,6 +1,6 @@
 # Docker Deployment Guide
 
-This guide explains how to deploy the nao-Medicals application using Docker.
+This guide explains how to deploy the Healthcare Chat AI application using Docker.
 
 ## Prerequisites
 
@@ -15,7 +15,7 @@ The easiest way to deploy the entire stack (frontend, backend, and MongoDB) is u
 ### 1. Clone the repository
 ```bash
 git clone <repository-url>
-cd naoMedicals-InterviewAssessment
+cd healthcare-chat-ai
 ```
 
 ### 2. Create environment file
@@ -58,13 +58,13 @@ If you only want to build and run the backend:
 ### 1. Build the image
 ```bash
 cd backend
-docker build -t nao-medicals-backend:latest .
+docker build -t healthcare-chat-ai-backend:latest .
 ```
 
 ### 2. Run the container
 ```bash
 docker run -d \
-  --name nao-medicals-backend \
+  --name healthcare-chat-ai-backend \
   -p 5000:5000 \
   -e NODE_ENV=production \
   -e PORT=5000 \
@@ -72,7 +72,7 @@ docker run -d \
   -e JWT_SECRET=your-secret-key \
   -e GOOGLE_GENAI_API_KEY=your-api-key \
   -v $(pwd)/uploads:/app/uploads \
-  nao-medicals-backend:latest
+  healthcare-chat-ai-backend:latest
 ```
 
 ## Dockerfile Details
