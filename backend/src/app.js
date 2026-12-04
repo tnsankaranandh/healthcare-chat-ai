@@ -1,10 +1,22 @@
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
+const connectDB = require("./config/db");
 
 const app = express();
 
 app.use(cors());
+
+// Connect to MongoDB before handling API requests. On Vercel this file is the entry point,
+// so src/server.js (which also calls connectDB) does not run there.
+app.use("/api", async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    res.status(503).json({ message: "Database unavailable" });
+  }
+});
 // app.use(express.json());
 // app.use(express.urlencoded({ extended: true }));
 
