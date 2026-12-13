@@ -1,4 +1,4 @@
-🏥 Healthcare Doctor–Patient Translation Web Application
+🏥 Healthcare Doctor–Patient Chat Web Application
 
 A near-production full-stack web application that enables secure, real-time communication between doctors and patients, including text chat, voice messages, search, and AI-generated summaries.
 
@@ -88,7 +88,7 @@ MongoDB + Mongoose
 
 Multer (audio uploads)
 
-OpenAI API (AI summaries)
+Google Gemini API (AI summaries)
 
 DevOps
 
@@ -101,7 +101,7 @@ Vercel (frontend)
 Render / Railway (backend)
 
 📁 Project Structure
-healthcare-chat-app/
+healthcare-chat-ai/
  ├── backend/
  │   ├── src/
  │   │   ├── config/
@@ -131,12 +131,12 @@ npm ≥ 9
 
 MongoDB Atlas account
 
-OpenAI API key
+Google Gemini API key
 
 🚀 Local Setup Instructions
 1️⃣ Clone the Repository
-git clone <your-repo-url>
-cd healthcare-chat-app
+git clone https://github.com/tnsankaranandh/healthcare-chat-ai.git
+cd healthcare-chat-ai
 
 2️⃣ Backend Setup
 cd backend
@@ -153,7 +153,7 @@ Update .env:
 PORT=5000
 MONGO_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/healthcare
 JWT_SECRET=your_secret_key
-OPENAI_API_KEY=your_openai_api_key
+GEMINI_API_KEY=your_gemini_api_key
 
 
 Create uploads directory:
@@ -210,7 +210,7 @@ Frontend highlights matched keywords similar to WhatsApp
 
 🤖 AI Summary Feature
 
-Uses OpenAI GPT model
+Uses Google Gemini
 
 Generates structured summaries
 
